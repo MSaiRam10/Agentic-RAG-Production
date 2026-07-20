@@ -22,36 +22,53 @@ The router LLM decides whether to answer from:
 ## Setup
 
 1. Clone the repo
+
 2. Install dependencies
 
 ```
 pip install -r requirements.txt
 ```
 
-3. Add a `.env` file
+3. Create a Pinecone index
+
+   - Go to pinecone.io and create a free account
+   - Create a new index with the following settings:
+     - Name: `agentic-rag`
+     - Vector type: Dense
+     - Dimensions: `1536`
+     - Metric: `cosine`
+     - Cloud: AWS, Region: us-east-1
+
+4. Add a `.env` file
 
 ```
-OPENAI_API_KEY=your_key
-PINECONE_API_KEY=your_key
+OPENAI_API_KEY=your_openai_key
+PINECONE_API_KEY=your_pinecone_key
 ```
 
-4. Ingest documents
+5. Add documents to a folder on your machine
+
+6. Ingest documents
 
 ```
 python ingest.py
 ```
 
-5. Run CLI
+Enter the path to your documents folder when prompted.
+
+7. Run CLI
 
 ```
 python main.py
 ```
 
-6. Run API
+8. Run API
 
 ```
 uvicorn api:app --reload
 ```
+
+API docs available at `http://localhost:8000/docs`
 
 ## API
 
@@ -59,4 +76,10 @@ POST `/question`
 
 ```json
 {"question": "your question here"}
+```
+
+Response:
+
+```json
+{"answer": "answer here"}
 ```
