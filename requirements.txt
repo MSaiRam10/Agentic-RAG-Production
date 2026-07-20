@@ -1,0 +1,13 @@
+langgraph
+langchain-openai
+langchain
+langchain-community
+duckduckgo-search
+langchain-text-splitters
+pinecone
+python-dotenv
+fastapi
+uvicorn
+langchain-pinecone
+unstructured[all-docs]
+unstructured-inference
